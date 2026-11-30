@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-11-30
+
+### Added
+
+- When the omniconfig file is missing, an interactive terminal is prompted for the Omni host and identity, and the config is written at the expected path. Non-interactive runs print a hint on how to get one.
+
+### Changed
+
+- Omni client (`github.com/siderolabs/omni/client`) to v1.14.1
+- Go to 1.27.3, fixing four standard library vulnerabilities (CVE-2026-111943, CVE-2026-78667, CVE-2026-78669, CVE-2026-97031)
+
+### Removed
+
+- The deprecated basic-auth warning
+
 ## [0.5.0] - 2026-09-16
 
 ### Changed
@@ -133,7 +148,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Omni API v2 compatibility
 - Makefile build with semver injection from git tags
 
-[Unreleased]: https://github.com/Jubblin/omni-kubeconfig/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/Jubblin/omni-kubeconfig/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/Jubblin/omni-kubeconfig/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/Jubblin/omni-kubeconfig/compare/v0.4.3...v0.5.0
 [0.4.3]: https://github.com/Jubblin/omni-kubeconfig/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/Jubblin/omni-kubeconfig/compare/v0.4.1...v0.4.2
