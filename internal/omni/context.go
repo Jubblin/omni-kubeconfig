@@ -20,7 +20,7 @@ type OmniContext struct {
 func ResolveContext(opts ClientOptions) (OmniContext, error) {
 	conf, err := config.Init(opts.Omniconfig, false)
 	if err != nil {
-		return OmniContext{}, fmt.Errorf("load omniconfig: %w", err)
+		return OmniContext{}, loadError(err)
 	}
 
 	envKey, _ := serviceaccount.GetFromEnv()
