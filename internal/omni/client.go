@@ -2,7 +2,9 @@ package omni
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"os/signal"
 
@@ -29,11 +31,23 @@ type ClientOptions struct {
 	SideroV1KeysDir       string
 }
 
+// loadError wraps an omniconfig load failure, adding a hint when the file is missing.
+func loadError(err error) error {
+	var pe *fs.PathError
+	if !errors.Is(err, fs.ErrNotExist) || !errors.As(err, &pe) {
+		return fmt.Errorf("load omniconfig: %w", err)
+	}
+
+	return fmt.Errorf("load omniconfig: %w\n"+
+		"hint: download omniconfig from the Omni web UI\n"+
+		"and save it to %s, or pass --omniconfig <path> or set OMNICONFIG", err, pe.Path)
+}
+
 // WithClient connects to Omni and runs fn with an authenticated client.
 // Authentication uses the same SideroV1 PGP + browser flow as omnictl (via gRPC interceptors).
 func WithClient(opts ClientOptions, fn func(ctx context.Context, c *client.Client) error) error {
-	if _, err := config.Init(opts.Omniconfig, false); err != nil {
-		return fmt.Errorf("load omniconfig: %w", err)
+	if _, err := initConfig(opts); err != nil {
+		return err
 	}
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
