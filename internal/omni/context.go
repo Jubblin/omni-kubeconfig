@@ -18,9 +18,9 @@ type OmniContext struct {
 
 // ResolveContext loads omniconfig and returns connection settings.
 func ResolveContext(opts ClientOptions) (OmniContext, error) {
-	conf, err := config.Init(opts.Omniconfig, false)
+	conf, err := initConfig(opts)
 	if err != nil {
-		return OmniContext{}, loadError(err)
+		return OmniContext{}, err
 	}
 
 	envKey, _ := serviceaccount.GetFromEnv()

@@ -1,6 +1,8 @@
 package omni
 
 import (
+	"errors"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -9,6 +11,7 @@ import (
 
 func TestLoadErrorHint(t *testing.T) {
 	t.Setenv("OMNICONFIG", "")
+	interactive = func() bool { return false }
 	dir := t.TempDir()
 
 	missing := filepath.Join(dir, "nope", "config")
@@ -35,5 +38,32 @@ func TestLoadErrorHint(t *testing.T) {
 	}
 	if strings.Contains(err.Error(), "hint:") {
 		t.Errorf("unexpected hint: %q", err)
+	}
+}
+
+func TestPromptConfig(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "sub", "config")
+	var out strings.Builder
+
+	if err := promptConfig(strings.NewReader("https://omni.example.com/\nme@example.com\n"), &out, path); err != nil {
+		t.Fatal(err)
+	}
+
+	b, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{`"https://omni.example.com"`, `"me@example.com"`} {
+		if !strings.Contains(string(b), want) {
+			t.Errorf("missing %s in %s", want, b)
+		}
+	}
+
+	if err := promptConfig(strings.NewReader("a b\n"), &out, path+"2"); err == nil {
+		t.Error("expected invalid host error")
+	}
+
+	if err := promptConfig(strings.NewReader(""), &out, path+"3"); !errors.Is(err, io.EOF) {
+		t.Errorf("want EOF, got %v", err)
 	}
 }

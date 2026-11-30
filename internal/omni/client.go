@@ -46,8 +46,8 @@ func loadError(err error) error {
 // WithClient connects to Omni and runs fn with an authenticated client.
 // Authentication uses the same SideroV1 PGP + browser flow as omnictl (via gRPC interceptors).
 func WithClient(opts ClientOptions, fn func(ctx context.Context, c *client.Client) error) error {
-	if _, err := config.Init(opts.Omniconfig, false); err != nil {
-		return loadError(err)
+	if _, err := initConfig(opts); err != nil {
+		return err
 	}
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
