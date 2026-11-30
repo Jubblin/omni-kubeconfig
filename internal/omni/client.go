@@ -70,12 +70,6 @@ func withClientContext(ctx context.Context, opts ClientOptions, fn func(ctx cont
 	if envKey != "" {
 		clientOpts = append(clientOpts, client.WithServiceAccount(valueBase64))
 	} else {
-		if conf, confErr := config.Current(); confErr == nil {
-			if configCtx, ctxErr := conf.GetContext(opts.Context); ctxErr == nil && configCtx.Auth.Basic != "" { //nolint:staticcheck
-				fmt.Fprintf(os.Stderr, "[WARN] basic auth is deprecated and has no effect\n")
-			}
-		}
-
 		clientOpts = append(clientOpts,
 			client.WithUserAccount(omniCtx.ContextName, omniCtx.Identity),
 			client.WithCustomKeysDir(config.CustomSideroV1KeysDirPath(opts.SideroV1KeysDir)),
