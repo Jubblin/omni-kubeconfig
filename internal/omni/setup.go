@@ -52,7 +52,7 @@ func initConfig(opts ClientOptions) (*config.Config, error) {
 func promptConfig(in io.Reader, out io.Writer, path string) error {
 	r := bufio.NewReader(in)
 	ask := func(q string) (string, error) {
-		fmt.Fprint(out, q)
+		_, _ = fmt.Fprint(out, q)
 		line, err := r.ReadString('\n')
 		line = strings.TrimSpace(line)
 		if line == "" && err != nil {
@@ -62,7 +62,7 @@ func promptConfig(in io.Reader, out io.Writer, path string) error {
 		return line, nil
 	}
 
-	fmt.Fprintf(out, "No omniconfig found at %s. Let's create one.\n", path)
+	_, _ = fmt.Fprintf(out, "No omniconfig found at %s. Let's create one.\n", path)
 
 	host, err := ask("Omni host (e.g. omni.example.com): ")
 	if err != nil {
@@ -96,12 +96,12 @@ func promptConfig(in io.Reader, out io.Writer, path string) error {
 	}
 
 	if _, err = f.WriteString(content); err != nil {
-		f.Close()
+		_ = f.Close()
 
 		return err
 	}
 
-	fmt.Fprintf(out, "Wrote %s. A browser window will open to log in.\n", path)
+	_, _ = fmt.Fprintf(out, "Wrote %s. A browser window will open to log in.\n", path)
 
 	return f.Close()
 }
