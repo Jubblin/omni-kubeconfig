@@ -19,7 +19,7 @@ func TestLoadErrorHint(t *testing.T) {
 	if err == nil {
 		t.Fatal("expected error")
 	}
-	for _, want := range []string{missing, "--omniconfig", "OMNICONFIG", "omnictl config new"} {
+	for _, want := range []string{missing, "--omniconfig", "OMNICONFIG"} {
 		if !strings.Contains(err.Error(), want) {
 			t.Errorf("missing %q in %q", want, err)
 		}

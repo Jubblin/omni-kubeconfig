@@ -39,7 +39,7 @@ func loadError(err error) error {
 	}
 
 	return fmt.Errorf("load omniconfig: %w\n"+
-		"hint: download omniconfig from the Omni web UI (or, if you have omnictl, run `omnictl config new`)\n"+
+		"hint: download omniconfig from the Omni web UI\n"+
 		"and save it to %s, or pass --omniconfig <path> or set OMNICONFIG", err, pe.Path)
 }
 
