@@ -120,8 +120,8 @@ github.com/hashicorp/go-multierror v1.1.1 h1:H5DkEtf6CXdFp0N0Em5UCwQpXMWke8IA0+l
 github.com/hashicorp/go-multierror v1.1.1/go.mod h1:iw975J/qwKPdAO1clOe2L8331t/9/fmwbPZ6JB6eMoM=
 github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=
 github.com/inconshreveable/mousetrap v1.1.0/go.mod h1:vpF70FUmC8bwa3OWnCshd2FqLfsEA9PFc4w1p2J65bw=
-github.com/jsimonetti/rtnetlink/v2 v2.2.1-0.20260802200809-43bafec815b3 h1:J6v2VXhjrJoRebtENwDSEphEuVK37akK2xS5qFnGqyc=
-github.com/jsimonetti/rtnetlink/v2 v2.2.1-0.20260802200809-43bafec815b3/go.mod h1:kJVDnzZlnEw9spAMlgqheZICuD+kX3S7/dcBjNRvnAQ=
+github.com/jsimonetti/rtnetlink/v2 v2.3.0 h1:RcO6g+rsiPuHB5oGXi4V1Gnq1FW3wY/OeJFxq/mDoEA=
+github.com/jsimonetti/rtnetlink/v2 v2.3.0/go.mod h1:vhjO1m9rZR3EhuoaiTJy+pTfcFn2911lLXs2++/syos=
 github.com/json-iterator/go v1.1.12 h1:PV8peI4a0ysnczrg+LtxykD8LfKY9ML6u2jnxaEnrnM=
 github.com/json-iterator/go v1.1.12/go.mod h1:e30LSqwooZae/UwlEbR2852Gd8hjQvJoHmT4TnhNGBo=
 github.com/klauspost/compress v1.20.4 h1:dD0v/bvxtjCBqQu6sx1TNWkalEY5lNTIe+HY9w8TeNI=
@@ -184,8 +184,8 @@ github.com/siderolabs/crypto v0.6.6 h1:tUFqUifryTTc0yRoKAlga+DGXYrrJQ4As4qrD7H6d
 github.com/siderolabs/crypto v0.6.6/go.mod h1:mucveFVYuAGvxkUIx/Wfpt5m3qQKQjVJH5sa3o520oE=
 github.com/siderolabs/gen v0.8.8 h1:wDDlHAT7q4JYr1nD6I8iJml2jUgMKKuCpd05W5UoM+A=
 github.com/siderolabs/gen v0.8.8/go.mod h1:iOCzLzCgiHas+4KIJ0KaLJUjIXL/SVH1ZXZUXBt04tc=
-github.com/siderolabs/go-api-signature v0.4.0 h1:rlDNzVwRfG6et8DbqCEZEX4h46tBHMtYinSvjpYVYXQ=
-github.com/siderolabs/go-api-signature v0.4.0/go.mod h1:zWCUc4Yk9FCd8QaHqWaD1uZPLLY6JsoN547cjp7Hjy0=
+github.com/siderolabs/go-api-signature v0.4.1 h1:SOLfNj82AkfbnNVfzwmNwn0ptgf1ICQhqDCwo0f7Yg8=
+github.com/siderolabs/go-api-signature v0.4.1/go.mod h1:bCjb/Ki2JTXpll91i47Djc0SW6KQNIIaL0hpFzxMIVk=
 github.com/siderolabs/go-kubeconfig v0.1.2 h1:0D0v3lXUKon+A2qRFwOnc9m4qSB+e+5WDmvGjiJPH8Y=
 github.com/siderolabs/go-kubeconfig v0.1.2/go.mod h1:FMl17PHjjAJjdeUTMN+gBzGH0lhsCbj2IX9/HNMpMh0=
 github.com/siderolabs/go-pointer v1.0.1 h1:f7Yi4IK1jptS8yrT9GEbwhmGcVxvPQgBUG/weH3V3DM=
@@ -194,8 +194,8 @@ github.com/siderolabs/go-retry v0.3.3 h1:zKV+S1vumtO72E6sYsLlmIdV/G/GcYSBLiEx/c9
 github.com/siderolabs/go-retry v0.3.3/go.mod h1:Ff/VGc7v7un4uQg3DybgrmOWHEmJ8BzZds/XNn/BqMI=
 github.com/siderolabs/net v0.4.0 h1:1bOgVay/ijPkJz4qct98nHsiB/ysLQU0KLoBC4qLm7I=
 github.com/siderolabs/net v0.4.0/go.mod h1:/ibG+Hm9HU27agp5r9Q3eZicEfjquzNzQNux5uEk0kM=
-github.com/siderolabs/omni/client v1.14.1 h1:JRwSZJb07oHCDVJzvkhfnWF5LxFNBwh/OwR9JgCrX0Y=
-github.com/siderolabs/omni/client v1.14.1/go.mod h1:Qsg1BNKaSK+ETM2WZQtpvQVh/h8uJK4DHorS7EOd3DY=
+github.com/siderolabs/omni/client v1.14.2 h1:RXpTefryGy9s48jyXZU1i8VnhnyLrTkhIc/PM/tbfLI=
+github.com/siderolabs/omni/client v1.14.2/go.mod h1:YxMhMXtjdQE8YmpDUxRd912NR0imUcJ29jxISgLVQEk=
 github.com/siderolabs/proto-codec v0.1.4 h1:AcrLot/251qAa35GYhSqDeEKF3bygOlNaYJSrl7MPNQ=
 github.com/siderolabs/proto-codec v0.1.4/go.mod h1:frX2VEBSrZwzGxEdT+AMSjiWr6ySY/rCSXJxD0z9kxQ=
 github.com/siderolabs/protoenc v0.2.4 h1:D3Fpn2nQSQOhl8ZlAxijZAf7K6F8CM1uZq0afIGsr8Q=

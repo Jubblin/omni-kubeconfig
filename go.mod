@@ -6,9 +6,9 @@ require (
 	github.com/blang/semver/v4 v4.0.0
 	github.com/cosi-project/runtime v1.17.1
 	github.com/google/uuid v1.6.0
-	github.com/siderolabs/go-api-signature v0.4.0
+	github.com/siderolabs/go-api-signature v0.4.1
 	github.com/siderolabs/go-kubeconfig v0.1.2
-	github.com/siderolabs/omni/client v1.14.1
+	github.com/siderolabs/omni/client v1.14.2
 	github.com/spf13/cobra v1.10.2
 	go.uber.org/zap v1.28.0
 	golang.org/x/term v0.48.0
@@ -57,7 +57,7 @@ require (
 	github.com/hashicorp/errwrap v1.1.0 // indirect
 	github.com/hashicorp/go-multierror v1.1.1 // indirect
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
-	github.com/jsimonetti/rtnetlink/v2 v2.2.1-0.20260802200809-43bafec815b3 // indirect
+	github.com/jsimonetti/rtnetlink/v2 v2.3.0 // indirect
 	github.com/json-iterator/go v1.1.12 // indirect
 	github.com/klauspost/compress v1.20.4 // indirect
 	github.com/mdlayher/ethtool v0.6.1 // indirect
