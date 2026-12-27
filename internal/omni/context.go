@@ -38,7 +38,7 @@ func ResolveContext(opts ClientOptions) (OmniContext, error) {
 		contextName = opts.Context
 	}
 
-	configCtx, err := conf.GetContext(opts.Context)
+	configCtx, err := conf.GetContext(contextName)
 	if err != nil {
 		return OmniContext{}, fmt.Errorf("get context %q: %w", contextName, err)
 	}

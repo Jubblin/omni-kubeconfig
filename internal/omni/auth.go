@@ -22,6 +22,10 @@ func Authenticate(opts ClientOptions, force bool) error {
 	}
 
 	if omniCtx.ServiceAcct {
+		if force {
+			fmt.Fprintln(os.Stderr, "--force has no effect on service accounts")
+		}
+
 		return WithClient(opts, func(ctx context.Context, c *client.Client) error {
 			return reportAuthSuccess(ctx, c, omniCtx.URL, "service account")
 		})

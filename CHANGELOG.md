@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Commands without `--context` now use the omniconfig's selected context instead of failing with `context not found`
+- An expired service-account key is reported as such, with how to fix it; service-account failures no longer suggest `omni-kubeconfig auth`
+- `auth --force` says it has no effect on service accounts
+
 ## [0.6.0] - 2026-11-30
 
 ### Added
