@@ -68,6 +68,13 @@ func withClientContext(ctx context.Context, opts ClientOptions, fn func(ctx cont
 
 	envKey, valueBase64 := serviceaccount.GetFromEnv()
 	if envKey != "" {
+		// The library signs with an expired key and fails with an unclear error, so check first.
+		// A value that does not decode is left to the library, which names the variable.
+		if sa, decodeErr := serviceaccount.Decode(valueBase64); decodeErr == nil && sa.Key.IsExpired(0) {
+			return fmt.Errorf("service-account key in %[1]s is expired or not yet valid (check the system clock); "+
+				"unset %[1]s to log in as yourself, or create a new key in Omni", envKey)
+		}
+
 		clientOpts = append(clientOpts, client.WithServiceAccount(valueBase64))
 	} else {
 		clientOpts = append(clientOpts,
@@ -95,7 +102,12 @@ func withClientContext(ctx context.Context, opts ClientOptions, fn func(ctx cont
 	// Bootstrap: triggers SideroV1 auth/re-auth (browser login) when the key is missing or expired.
 	_, err = c.Omni().State().Get(ctx, system.NewSysVersion(system.SysVersionID).Metadata())
 	if err != nil {
-		return fmt.Errorf("authenticate with %s: %w (run: omni-kubeconfig auth)", omniCtx.URL, err)
+		hint := ""
+		if envKey == "" {
+			hint = " (run: omni-kubeconfig auth)"
+		}
+
+		return fmt.Errorf("authenticate with %s: %w%s", omniCtx.URL, err, hint)
 	}
 
 	if err = checkVersion(ctx, c.Omni().State()); err != nil {
