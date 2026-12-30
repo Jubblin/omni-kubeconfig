@@ -92,6 +92,24 @@ jobs:
           exit-code: 1
           ignore-unfixed: true
 
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Build container image
+        run: make docker-build
+
+      # Same settings as the Release scan job, so a vulnerable build fails before publishing.
+      - name: Scan container image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ghcr.io/jubblin/omni-kubeconfig:local
+          format: table
+          severity: CRITICAL,HIGH
+          exit-code: 1
+          ignore-unfixed: true
+
   lint:
     name: Lint
     runs-on: ubuntu-latest
