@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Go to 1.27.5, fixing five high-severity standard library vulnerabilities in the released binary
+
 ### Fixed
 
 - Commands without `--context` now use the omniconfig's selected context instead of failing with `context not found`
