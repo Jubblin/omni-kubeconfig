@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-30
+
 ### Security
 
 - Go to 1.27.5, fixing five high-severity standard library vulnerabilities in the released binary
@@ -16,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Commands without `--context` now use the omniconfig's selected context instead of failing with `context not found`
 - An expired service-account key is reported as such, with how to fix it; service-account failures no longer suggest `omni-kubeconfig auth`
 - `auth --force` says it has no effect on service accounts
+
+### Changed
+
+- Omni client (`github.com/siderolabs/omni/client`) to v1.15.2 and `k8s.io/client-go` to v0.38.0
 
 ## [0.6.0] - 2026-11-30
 
@@ -158,7 +164,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Omni API v2 compatibility
 - Makefile build with semver injection from git tags
 
-[Unreleased]: https://github.com/Jubblin/omni-kubeconfig/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/Jubblin/omni-kubeconfig/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/Jubblin/omni-kubeconfig/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/Jubblin/omni-kubeconfig/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/Jubblin/omni-kubeconfig/compare/v0.4.3...v0.5.0
 [0.4.3]: https://github.com/Jubblin/omni-kubeconfig/compare/v0.4.2...v0.4.3
